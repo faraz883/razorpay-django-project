@@ -1,0 +1,22 @@
+<h2>Payment History</h2>
+
+<table border="1">
+<tr>
+    <th>Date</th>
+    <th>Amount</th>
+    <th>Status</th>
+    <th>Payment ID</th>
+</tr>
+
+{% for p in payments %}
+<tr>
+    <td>{{ p.created_at }}</td>
+    <td>{{ p.amount |floatformat:2}}</td>
+    <td>{{ p.status }}</td>
+    <td>{{ p.razorpay_payment_id }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<a href="/dashboard/">Back to Dashboard</a>

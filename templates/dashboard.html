@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Welcome {{ user.username }}</h2>
+
+<form method="POST" action="/create-order/">
+    {% csrf_token %}
+    <input type="number" name="amount">
+    <button type="submit">Pay</button>
+</form>
+{% endblock %}
+
+<h2>Welcome {{ user.username }}</h2>
+
+<div style="border:1px solid black; padding:20px; width:300px;">
+    <h3>Make Payment</h3>
+
+    <form method="POST" action="/create-order/">
+        {% csrf_token %}
+        <input type="number" name="amount" placeholder="Enter amount"><br><br>
+        <button type="submit">Pay Now</button>
+    </form>
+</div>
+<p>Total Spent: ₹ {{ total }}</p>
+
+<br>
+
+<a href="/history/">View Payment History</a><br>
+<a href="/logout/">Logout</a>

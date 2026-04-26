@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment System</title>
+    <style>
+body {
+    font-family: Arial;
+    margin: 20px;
+}
+nav a {
+    margin-right: 10px;
+    text-decoration: none;
+}
+button {
+    padding: 8px 15px;
+    background-color: blue;
+    color: white;
+    border: none;
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="/dashboard/">Dashboard</a> |
+    <a href="/history/">History</a> |
+    <a href="/logout/">Logout</a>
+</nav>
+
+<hr>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>
