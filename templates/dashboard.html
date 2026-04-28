@@ -1,16 +1,136 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Welcome {{ user.username }}</h2>
+<style>
+    .dashboard {
+        max-width: 1000px;
+        margin: auto;
+    }
 
-<form method="POST" action="/create-order/">
-    {% csrf_token %}
-    <input type="number" name="amount">
-    <button type="submit">Pay</button>
-</form>
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .header h2 {
+        margin: 0;
+        color: #333;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+        margin-bottom: 15px;
+        color: #444;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
+
+    input:focus {
+        border-color: #667eea;
+        outline: none;
+        box-shadow: 0 0 5px rgba(102,126,234,0.4);
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border: none;
+        color: white;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        opacity: 0.9;
+    }
+
+    .stat-box {
+        font-size: 22px;
+        font-weight: bold;
+        color: #667eea;
+    }
+
+    .links {
+        margin-top: 20px;
+    }
+
+    .links a {
+        text-decoration: none;
+        margin-right: 20px;
+        color: #667eea;
+        font-weight: bold;
+    }
+
+    .links a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+        .grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+</style>
+<div class="dashboard">
+
+    <!-- Header -->
+    <div class="header">
+        <h2>Welcome, {{ user.username }} 👋</h2>
+    </div>
+    <div class="grid"></div>
+<!-- <div class="dashboard"></div> -->
+  <!-- <h2>Welcome {{ user.username }} 👋</h2> -->
+  <div class="card">
+        <h3>💳 Make Payment</h3>
+
+
+        <form method="POST" action="/create-order/">
+             {% csrf_token %}
+             <input type="number" name="amount" placeholder="Enter amount" required>
+             <button type="submit">Pay Now</button>
+        </form>
+    </div>
+     <div class="card">
+        <h3>📊 Your Spending</h3>
+        <p>Total Spent</p>
+        <div class="stat-box">₹ {{ total }}</div>
+    </div>
+    <div>
+        <div class="links"></div>
+        <a href="/history/">📜 Payment History</a>
+        <a href="/logout/">🚪 Logout</a>
+    </div>
+</div>
+
+
 {% endblock %}
 
-<h2>Welcome {{ user.username }}</h2>
+<!-- <h2>Welcome {{ user.username }}</h2>
 
 <div style="border:1px solid black; padding:20px; width:300px;">
     <h3>Make Payment</h3>
@@ -26,4 +146,4 @@
 <br>
 
 <a href="/history/">View Payment History</a><br>
-<a href="/logout/">Logout</a>
+<a href="/logout/">Logout</a> -->

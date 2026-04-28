@@ -1,2 +1,75 @@
-<h2>Payment Failed ❌</h2>
-<a href="/dashboard/">Try Again</a>
+<style>
+    .failure-container {
+        max-width: 500px;
+        margin: auto;
+        text-align: center;
+    }
+
+    .card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .icon {
+        font-size: 50px;
+        color: red;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .msg {
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 20px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #ff4b5c, #c0392b);
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+
+    .secondary {
+        display: inline-block;
+        margin-top: 10px;
+        color: #667eea;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .secondary:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="failure-container">
+
+    <div class="card">
+        <div class="icon">❌</div>
+
+        <h2>Payment Failed</h2>
+
+        <p class="msg">
+            Something went wrong while processing your payment.  
+            Please try again.
+        </p>
+
+        <a href="/dashboard/" class="btn">Try Again</a><br>
+
+        <a href="/history/" class="secondary">View Payment History</a>
+    </div>
+
+</div>
